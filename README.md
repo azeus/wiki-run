@@ -1,14 +1,14 @@
-# wiki-run
+# wiki-roll
 
 > A Wikipedia-powered endless runner — jump over words, run through links, chain articles for a high score.
 
-Live at [azoodle.com](https://azoodle.com/games/wiki-run)
+Live at [azoodle.com](https://azoodle.com/games/wiki-roll)
 
 ---
 
 ## Overview
 
-WikiRun is a Wikipedia-powered endless runner game. Words from real Wikipedia articles scroll across the screen as obstacles. Jump over solid (non-link) words and run through linked ones — each link navigates you to a new Wikipedia article. How many articles deep can you go?
+WikiRoll is a Wikipedia-powered endless runner game. Words from real Wikipedia articles scroll across the screen as obstacles. Jump over solid (non-link) words and run through linked ones — each link navigates you to a new Wikipedia article. How many articles deep can you go?
 
 ---
 
@@ -45,7 +45,7 @@ WikiRun is a Wikipedia-powered endless runner game. Words from real Wikipedia ar
 src/
   app/
     games/
-      wiki-run/
+      wiki-roll/
         page.tsx          # Main game component + canvas game loop
     api/
       wiki/
@@ -58,7 +58,7 @@ src/
 
 1. Copy the `src/` directory contents into your Next.js 14 App Router project.
 2. The API route (`app/api/wiki/route.ts`) proxies requests to the Wikipedia MediaWiki API — no environment variables needed.
-3. The game page (`app/games/wiki-run/page.tsx`) imports a `Footer` component from `@/components/Footer` and uses CSS variables (`--terracotta`, `--cream`, etc.) from your global stylesheet. Either add those or replace with your own styles.
+3. The game page (`app/games/wiki-roll/page.tsx`) imports a `Footer` component from `@/components/Footer` and uses CSS variables (`--terracotta`, `--cream`, etc.) from your global stylesheet. Either add those or replace with your own styles.
 4. Optionally place a `sprite.png` (Chrome Dino spritesheet) at `public/images/sprite.png` for the animated character — the game falls back to a rectangle if missing.
 
 ### Dependencies

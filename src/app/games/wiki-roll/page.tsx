@@ -167,7 +167,7 @@ async function loadGoodArticle(): Promise<{ title: string; words: ArticleWord[] 
 }
 
 // ── Component ─────────────────────────────────────────────────────
-export default function WikiRunPage() {
+export default function WikiRollPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animRef   = useRef<number>()
   const spriteRef = useRef<HTMLImageElement | null>(null)
@@ -219,8 +219,8 @@ export default function WikiRunPage() {
 
   // Load persisted scores
   useEffect(() => {
-    setHighScore(parseInt(localStorage.getItem('wikirun-hs') ?? '0'))
-    setBestChain(parseInt(localStorage.getItem('wikirun-bc') ?? '0'))
+    setHighScore(parseInt(localStorage.getItem('wikiroll-hs') ?? '0'))
+    setBestChain(parseInt(localStorage.getItem('wikiroll-bc') ?? '0'))
   }, [])
 
   // Auto-scroll article panel to incoming word
@@ -454,14 +454,14 @@ export default function WikiRunPage() {
             g.phase = 'dead'
             setPhase('dead')
             // Persist high scores
-            const savedHS = parseInt(localStorage.getItem('wikirun-hs') ?? '0')
-            const savedBC = parseInt(localStorage.getItem('wikirun-bc') ?? '0')
+            const savedHS = parseInt(localStorage.getItem('wikiroll-hs') ?? '0')
+            const savedBC = parseInt(localStorage.getItem('wikiroll-bc') ?? '0')
             if (g.score > savedHS) {
-              localStorage.setItem('wikirun-hs', String(g.score))
+              localStorage.setItem('wikiroll-hs', String(g.score))
               setHighScore(g.score)
             }
             if (g.articles.length > savedBC) {
-              localStorage.setItem('wikirun-bc', String(g.articles.length))
+              localStorage.setItem('wikiroll-bc', String(g.articles.length))
               setBestChain(g.articles.length)
             }
             draw()
@@ -510,7 +510,7 @@ export default function WikiRunPage() {
       setCurrentArticle(title)
       setArticleWords(words)
     } catch (e) {
-      console.error('WikiRun: load failed', e)
+      console.error('WikiRoll: load failed', e)
     }
 
     g.phase = 'playing'
@@ -545,9 +545,9 @@ export default function WikiRunPage() {
       <div className="max-w-wide mx-auto px-4 md:px-10 py-16 md:py-24">
 
         <div className="mb-10">
-          <p className="font-jost text-[10px] tracking-[0.3em] uppercase text-terracotta mb-4">Games / WikiRun</p>
+          <p className="font-jost text-[10px] tracking-[0.3em] uppercase text-terracotta mb-4">Games / WikiRoll</p>
           <h1 className="font-playfair text-[clamp(32px,3.5vw,48px)] font-normal text-deep-brown leading-tight mb-4">
-            WikiRun
+            WikiRoll
           </h1>
           <p className="font-cormorant font-light text-[19px] leading-[1.85] text-mid-brown max-w-[580px]">
             Words from a Wikipedia article fly at you as obstacles. Jump to avoid — or run through.
@@ -622,7 +622,7 @@ export default function WikiRunPage() {
               {phase === 'idle' && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-4"
                      style={{ background: 'rgba(245,242,234,0.94)' }}>
-                  <p className="font-playfair text-[32px] font-normal text-deep-brown">WikiRun</p>
+                  <p className="font-playfair text-[32px] font-normal text-deep-brown">WikiRoll</p>
                   <p className="font-cormorant font-light text-[17px] text-mid-brown text-center max-w-[360px] leading-relaxed">
                     Jump over words. Or run through them.<br />
                     Links let you pass. Non-links cost a life.
