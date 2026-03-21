@@ -568,7 +568,7 @@ export default function WikiRollPage() {
             </div>
             <div
               className="overflow-y-auto rounded-[4px] px-5 py-4"
-              style={{ height: '120px', border: '1px solid var(--sand)', background: 'var(--cream)' }}
+              style={{ minHeight: '80px', maxHeight: '140px', border: '1px solid var(--sand)', background: 'var(--cream)' }}
             >
               <p className="font-cormorant font-light text-[17px] leading-[1.85] text-mid-brown">
                 {articleWords.map(w => (
@@ -614,7 +614,7 @@ export default function WikiRollPage() {
                 ref={canvasRef}
                 width={CW} height={CH}
                 className="w-full block"
-                style={{ cursor: 'pointer', touchAction: 'none' }}
+                style={{ cursor: 'pointer', touchAction: 'none', aspectRatio: `${CW}/${CH}` }}
                 onClick={handleTap}
                 onTouchStart={e => { e.preventDefault(); handleTap() }}
               />
